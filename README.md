@@ -6,6 +6,8 @@ The mini, DIY, Low cost, ESP32 based, high performance flight controller for hob
 > [GPS Rescue foundation](/docs/gps-rescue.md) — a Configurator-integrated, log-only
 > return-to-home guidance state machine, bench- and field-tested on real hardware.
 
+[ESP32-S3 bring-up with PPM, MPU6050 and BMP280](docs/esp32s3-bringup.md)
+
 # Features
 
 * Espressif targets (ESP32, ESP32-S3)
