@@ -875,6 +875,12 @@ class ModelConfig
       //pid[FC_PID_YAW]   = { .P = 45, .I = 90, .D =  0, .F = 90 };
       //pid[FC_PID_LEVEL] = { .P = 55, .I =  0, .D =  0, .F = 0 };
 
+#if defined(ESPFC_OCEANLABZ_S3)
+      gyro.bus = BUS_I2C;
+      baro.bus = BUS_I2C;
+      baro.dev = BARO_BMP280;
+#endif
+
       wireless.ssid[0] = 0;
       wireless.pass[0] = 0;
       modelName[0] = 0;

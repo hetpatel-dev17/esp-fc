@@ -6,13 +6,24 @@
 // usb/jtag: 19, 20
 
 #define ESPFC_INPUT
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_INPUT_PIN 14
+#else
 #define ESPFC_INPUT_PIN 6 // ppm
+#endif
 
 #define ESPFC_OUTPUT_COUNT 4
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_OUTPUT_0 11
+#define ESPFC_OUTPUT_1 10
+#define ESPFC_OUTPUT_2 9
+#define ESPFC_OUTPUT_3 8
+#else
 #define ESPFC_OUTPUT_0 39
 #define ESPFC_OUTPUT_1 40
 #define ESPFC_OUTPUT_2 41
 #define ESPFC_OUTPUT_3 42
+#endif
 
 #define ESPFC_SERIAL_0
 #define ESPFC_SERIAL_0_DEV Serial0
@@ -23,6 +34,7 @@
 #define ESPFC_SERIAL_0_BAUD (SERIAL_SPEED_115200)
 #define ESPFC_SERIAL_0_BBAUD (SERIAL_SPEED_NONE)
 
+#if !defined(ESPFC_OCEANLABZ_S3)
 #define ESPFC_SERIAL_1
 #define ESPFC_SERIAL_1_DEV Serial1
 #define ESPFC_SERIAL_1_DEV_T HardwareSerial
@@ -32,12 +44,18 @@
 #define ESPFC_SERIAL_1_BAUD (SERIAL_SPEED_115200)
 #define ESPFC_SERIAL_1_BBAUD (SERIAL_SPEED_NONE)
 
+#endif
+
 #define ESPFC_SERIAL_2
 #define ESPFC_SERIAL_2_DEV Serial2
 #define ESPFC_SERIAL_2_DEV_T HardwareSerial
 #define ESPFC_SERIAL_2_TX 18
 #define ESPFC_SERIAL_2_RX 17
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_SERIAL_2_FN 0 // UART reserved for GPS
+#else
 #define ESPFC_SERIAL_2_FN (SERIAL_FUNCTION_RX_SERIAL)
+#endif
 #define ESPFC_SERIAL_2_BAUD (SERIAL_SPEED_115200)
 #define ESPFC_SERIAL_2_BBAUD (SERIAL_SPEED_NONE)
 
@@ -53,6 +71,7 @@
 #define ESPFC_SERIAL_REMAP_PINS
 #define ESPFC_SERIAL_DEBUG_PORT SERIAL_USB
 
+#if !defined(ESPFC_OCEANLABZ_S3)
 #define ESPFC_SPI_0
 #define ESPFC_SPI_0_DEV SPI1
 #define ESPFC_SPI_0_SCK 12
@@ -62,24 +81,42 @@
 #define ESPFC_SPI_CS_GYRO 8
 #define ESPFC_SPI_CS_BARO 7
 
+#endif
+
 #define ESPFC_I2C_0
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_I2C_0_SCL 15
+#define ESPFC_I2C_0_SDA 16
+#else
 #define ESPFC_I2C_0_SCL 10
 #define ESPFC_I2C_0_SDA 9
+#endif
 #define ESPFC_I2C_0_SOFT
 
-#define ESPFC_BUZZER_PIN 5
 #define ESPFC_BUTTON_PIN -1
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_BUZZER_PIN -1
+#define ESPFC_LED_PIN 2
+#else
+#define ESPFC_BUZZER_PIN 5
 #define ESPFC_LED_PIN -1
+#endif
 
 #define ESPFC_ADC_0
 #define ESPFC_ADC_0_PIN 1
 
+#if !defined(ESPFC_OCEANLABZ_S3)
 #define ESPFC_ADC_1
 #define ESPFC_ADC_1_PIN 4
+#endif
 
 #define ESPFC_ADC_SCALE (3.3f / 4096)
 
+#if defined(ESPFC_OCEANLABZ_S3)
+#define ESPFC_FEATURE_MASK (FEATURE_RX_PPM | FEATURE_DYNAMIC_FILTER)
+#else
 #define ESPFC_FEATURE_MASK (FEATURE_RX_SERIAL | FEATURE_DYNAMIC_FILTER)
+#endif
 
 #define ESPFC_GYRO_I2C_RATE_MAX 2000
 #define ESPFC_GYRO_SPI_RATE_MAX 4000

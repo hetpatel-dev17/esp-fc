@@ -8,6 +8,8 @@ The mini, DIY, Low cost, ESP32 based, high performance flight controller for hob
 
 [ESP32-S3 bring-up with PPM, MPU6050 and BMP280](docs/esp32s3-bringup.md)
 
+[OceanLabz ESP32-S3 board profile](docs/oceanlabz-esp32s3.md)
+
 # Features
 
 * Espressif targets (ESP32, ESP32-S3)
