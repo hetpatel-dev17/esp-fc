@@ -19,3 +19,5 @@ pio run -e esp32s3_oceanlabz -t upload --upload-port COM15
 ```
 
 Close Mission Planner before opening COM15 with the uploader or Configurator. After flashing, confirm the Setup model follows physical board movement and verify all PPM channels in the Receiver tab. With propellers removed, check receiver-loss behavior, motor order and direction, and the configured ESC protocol before any flight attempt.
+
+The opt-in [field configurator build](oceanlabz-field.md) adds a BOOT-controlled wireless session for observing GPS and drafting routes on a phone or computer.

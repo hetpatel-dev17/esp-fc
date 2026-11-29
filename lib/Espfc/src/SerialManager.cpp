@@ -134,7 +134,7 @@ int SerialManager::begin()
     _model.logger.info().log("UART").log(i).log(spc.id).log(spc.functionMask).log(sdc.baud).log(i == ESPFC_SERIAL_DEBUG_PORT).log(sdc.tx_pin).logln(sdc.rx_pin);
   }
 
-#ifdef ESPFC_SERIAL_SOFT_0_WIFI
+#if defined(ESPFC_SERIAL_SOFT_0_WIFI) && !defined(ESPFC_OCEANLABZ_FIELD)
   _wireless.begin();
 #endif
 
@@ -171,7 +171,7 @@ int FAST_CODE_ATTR SerialManager::update()
     }
   }
 
-#ifdef ESPFC_SERIAL_SOFT_0_WIFI
+#if defined(ESPFC_SERIAL_SOFT_0_WIFI) && !defined(ESPFC_OCEANLABZ_FIELD)
   if(_current == SERIAL_SOFT_0)
   {
     _wireless.update();

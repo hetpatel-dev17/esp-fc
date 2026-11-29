@@ -1,4 +1,5 @@
 #include "Espfc.h"
+#include "Field.h"
 #include "Hal/Gpio.h"
 #include "Debug_Espfc.h"
 
@@ -30,6 +31,9 @@ int Espfc::begin()
   _input.begin();       // requires _serial.begin()
   _actuator.begin();    // requires _model.begin()
   _gpsRescue.begin();
+#ifdef ESPFC_OCEANLABZ_FIELD
+  Field::begin();
+#endif
   _controller.begin();
   _blackbox.begin();    // requires _serial.begin(), _actuator.begin()
   _buzzer.begin();
@@ -60,6 +64,9 @@ int FAST_CODE_ATTR Espfc::update(bool externalTrigger)
   }
   if(_model.state.actuatorTimer.check())
   {
+#ifdef ESPFC_OCEANLABZ_FIELD
+    Field::update(_model);
+#endif
     _actuator.update();
     _gpsRescue.update();
   }

@@ -1,5 +1,6 @@
 #include "Connect/MspProcessor.hpp"
 #include "Hardware.h"
+#include "Field.h"
 #include <algorithm>
 #include <limits>
 #include <platform.h>
@@ -1418,6 +1419,13 @@ void MspProcessor::processCommand(MspMessage& m, MspResponse& r, Device::SerialD
       break;
 
     case MSP_SET_MOTOR:
+#ifdef ESPFC_OCEANLABZ_FIELD
+      if(Field::inhibitsArming())
+      {
+        r.result = -1;
+        break;
+      }
+#endif
       if (_model.isFeatureActive(FEATURE_GPS) && _model.config.blackbox.mode > 0)
       {
         _model.setGpsHome(true);
